@@ -1957,6 +1957,10 @@ _config_2_json := \
 _SOONG_API_DIR := $(SOONG_OUT_DIR)/soong_api/$(TARGET_PRODUCT)
 _SOONG_API_ZIP := $(_SOONG_API_DIR)/soong_api.zip
 _SOONG_API_TMP_DIR := $(_SOONG_API_DIR)/tmp
+# Keep config-1.json because Soong's analysis reads it and tracks it as a
+# dependency, and soong_api.mk only rewrites it when its contents change.
+# Deleting it here gives it a new timestamp on every build and forces Soong
+# to re-run the analysis each time.
 _update_soong_api_zip := $(shell \
   rm -fr $(_SOONG_API_TMP_DIR) && mkdir -p $(_SOONG_API_TMP_DIR) && \
   unzip -qj $(_SOONG_API_ZIP) make-modules.json config-1.json config-2.json -d $(_SOONG_API_TMP_DIR) 2>/dev/null; \
@@ -1969,7 +1973,7 @@ _update_soong_api_zip := $(shell \
        zip -1 -qj $(_SOONG_API_ZIP) $(_MAKE_MODULES_JSON) $(dir $(_CONFIG_2_JSON))/config-*.json; \
        STATUS=$$?; \
   fi; \
-  rm -rf $(_MAKE_MODULES_JSON) $(_CONFIG_1_JSON) $(_CONFIG_2_JSON) $(_SOONG_API_TMP_DIR); \
+  rm -rf $(_MAKE_MODULES_JSON) $(_CONFIG_2_JSON) $(_SOONG_API_TMP_DIR); \
   exit $$STATUS \
 )
 
