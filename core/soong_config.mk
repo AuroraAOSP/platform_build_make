@@ -396,6 +396,7 @@ $(call add_json_list, DeviceFrameworkCompatibilityMatrixFile, $(DEVICE_FRAMEWORK
 $(call add_json_list, DeviceProductCompatibilityMatrixFile, $(DEVICE_PRODUCT_COMPATIBILITY_MATRIX_FILE))
 $(call add_json_list, BoardAvbSystemAddHashtreeFooterArgs, $(BOARD_AVB_SYSTEM_ADD_HASHTREE_FOOTER_ARGS))
 $(call add_json_bool, BoardAvbEnable, $(filter true,$(BOARD_AVB_ENABLE)))
+$(call add_json_bool, BoardUsesSoongKernel, $(filter true,$(BOARD_USES_SOONG_KERNEL)))
 
 $(call add_json_str, AdbKeys, $(PRODUCT_ADB_KEYS))
 $(call add_json_str, MicrodroidVendorImageModule, $(MICRODROID_VENDOR_IMAGE_MODULE))
