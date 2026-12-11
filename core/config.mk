@@ -499,8 +499,8 @@ endif
 FIND_LEAVES_EXCLUDES := $(addprefix --prune=, $(SCAN_EXCLUDE_DIRS) .repo .git)
 
 ifeq ($(UWU_BUILD),)
-ifneq ($(filter uwu_%,$(TARGET_PRODUCT)),)
-UWU_BUILD := $(patsubst uwu_%,%,$(TARGET_PRODUCT))
+ifneq ($(filter aurora_% uwu_%,$(TARGET_PRODUCT)),)
+UWU_BUILD := $(patsubst uwu_%,%,$(patsubst aurora_%,%,$(TARGET_PRODUCT)))
 endif
 endif
 

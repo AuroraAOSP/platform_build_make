@@ -593,8 +593,10 @@ function lunch()
         fi
     fi
 
-    # Keep uwuAOSP board configuration available during build variable setup.
-    if [[ "$product" == uwu_* ]]; then
+    # Keep AuroraAOSP / uwuAOSP board configuration available during build variable setup.
+    if [[ "$product" == aurora_* ]]; then
+        export UWU_BUILD="${product#aurora_}"
+    elif [[ "$product" == uwu_* ]]; then
         export UWU_BUILD="${product#uwu_}"
     else
         unset UWU_BUILD
